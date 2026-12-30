@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axial-flux motor concept | REPAIRABLE-MACHINES.BE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300&amp;display=swap">
+<style>
+  body { margin:0; padding:20px; background:#fff; color:#000; font:300 9px/1.5 "Work Sans", sans-serif; }
+  main { max-width:400px; margin:0; overflow-wrap:break-word; }
+  h1, h2 { font:inherit; text-transform:uppercase; margin:24px 0 8px; }
+  img, iframe { display:block; width:100%; border:0; }
+  img { height:auto; margin:12px 0 4px; }
+  iframe { aspect-ratio:16/9; margin-top:12px; }
+  p, ol, ul, dl { margin:8px 0; }
+  ol, ul { padding-left:14px; }
+  dt { margin-top:6px; text-decoration:underline; }
+  dd { margin:0; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html#motor">Back</a>
+  <h1>Axial-flux motor concept</h1>
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/main_hu_b8e01da32887fb3c.webp" alt="Test bench with two 3D-printed motors facing each other, one black and one white, with copper coils visible inside">
+  <p>Prototype of a 3D-printed, carbon-reinforced, light-weight, axial-flux machine.</p>
+  <p>Year: 2023<br>Status: Ongoing</p>
+
+  <h2>Specifications</h2>
+  <dl>
+    <dt>Magnet poles</dt><dd>16, on 2 rotor disks</dd>
+    <dt>Magnets</dt><dd>Round, 20 mm × 12 mm</dd>
+    <dt>Shaft</dt><dd>70 mm, hollow</dd>
+    <dt>Bearings</dt><dd>SKF 61814, 70 mm inside, 80 mm outside</dd>
+    <dt>Coils</dt><dd>12, with 25 windings each</dd>
+    <dt>Copper</dt><dd>1.2 mm diameter</dd>
+    <dt>Stator</dt><dd>8 mm designed, 10 mm as built</dd>
+    <dt>Air gap</dt><dd>13 mm</dd>
+    <dt>Mass</dt><dd>2.7 kg, of which 68% active materials</dd>
+    <dt>Diameter</dt><dd>200 mm</dd>
+    <dt>Magnet ring</dt><dd>150 mm diameter</dd>
+    <dt>Steel backplate</dt><dd>3 mm</dd>
+    <dt>Driver</dt><dd>VESC</dd>
+    <dt>Encoder</dt><dd>AS5047</dd>
+    <dt>Printing</dt><dd>PETG; all parts fit on a Prusa i3 MK3 bed</dd>
+  </dl>
+
+  <p>The goal of this project was to:</p>
+  <ol>
+    <li>Evaluate the feasibility of 3D-printing a brushless motor prototype, as opposed to earlier prototypes built at VUB that are built from aluminium CNC-machined parts. A 3D-printed motor would allow for faster prototyping and allow for more complex geometry such as internal cooling channels.</li>
+    <li>Create a power/efficiency benchmark for a light-weight, coreless axial-flux motor. A coreless air-cooled axial-flux motor would need to be larger than a similar motor with steel cores for the same power output. However, the coreless version could potentially be lighter per kilowatt than the steel-core version, if you can build a light-weight, large-diameter frame.</li>
+    <li>Get experience in the practical prototyping aspects of axial-flux motors.</li>
+  </ol>
+  <p>Interest/possible applications are:</p>
+  <ul>
+    <li>Use as a motor for an electric one-off vehicle.</li>
+    <li>Use as a light-weight, no-gear generator for a small wind turbine.</li>
+  </ul>
+
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/housing_hu_68b9d26cee0364f5.webp" alt="Hand holding the round printed motor housing in front of the Brussels skyline">
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/shaft_hu_6751c6753215a53b.webp" alt="White printed shaft wrapped in a diamond pattern of black carbon fibre">
+  <p>Hollow shaft</p>
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/stator_hu_b5e49469a5247ea5.webp" alt="Ring of twelve copper coils around a bearing">
+  <p>Stator disk</p>
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/rotor_hu_fefc63751fac45c7.webp" alt="White printed ring holding sixteen round magnets">
+  <p>Rotor disk</p>
+
+  <h2>Test setup</h2>
+  <img src="https://repairable-machines.pages.dev/axial-flux-motor-concept/test-setup_hu_4bd45ae25ceed9c8.webp" alt="Side view of the test bench with labels naming each part">
+  <p>The black machine is driven with a VESC driver, the white machine has a triangular 3-phase resistive load. Both machines have encoders, and a temperature sensor embedded in the stator. The white machine is mounted on a rotating mount so the resulting torque can be measured with a load cell. Output current and voltage are measured with multimeters.</p>
+  <iframe src="https://www.youtube-nocookie.com/embed/xIVGpN9B6jc" title="Video of the axial-flux motor" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p><a href="https://www.youtube.com/watch?v=xIVGpN9B6jc">Watch the video on YouTube</a></p>
+</main>
+</body>
+</html>
