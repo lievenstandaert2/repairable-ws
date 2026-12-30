@@ -8,12 +8,11 @@
 <style>
   html, body { margin:0; height:100%; background:#fff; }
   body { display:flex; flex-direction:column; height:100vh; height:100dvh; }
-  button { display:block; flex:1; min-height:0; border:0; padding:0; background:none; cursor:pointer; }
+  #frame { flex:1; min-height:0; }
   p { margin:0; padding:6px 0; text-align:left; color:#000; font:300 9px "Work Sans", sans-serif; }
   img { display:block; width:100%; height:100%; object-fit:contain; }
   footer { display:flex; align-items:center; gap:6px; }
-  #logo { width:auto; height:auto; }
-  #insta { width:auto; height:16px; font:300 9px "Work Sans", sans-serif; }
+  #insta { display:block; width:auto; height:16px; font:300 9px "Work Sans", sans-serif; }
   #desc { position:absolute; z-index:1; display:block; width:19px; height:156px; }
   #desc img { display:block; width:19px; height:156px; }
   #photo { margin:0 auto; }
@@ -21,43 +20,15 @@
 </style>
 </head>
 <body>
-  <button type="button">
-    <img id="photo" src="images/foilwelding.jpg" alt="Foil welding. Show next image">
-  </button>
+  <div id="frame">
+    <img id="photo" src="images/foilwelding.jpg" alt="Foil welding">
+  </div>
   <a id="desc" href="foilwelding.html"><img src="images/button-1.jpg" alt="Project documentation"></a>
   <footer>
-    <img id="logo" src="logo/logomoer.gif" alt="Logo">
     <a href="https://www.instagram.com/repairable_machines/" target="_blank" rel="noopener"><img id="insta" src="logo/instagram.png" alt="Instagram"></a>
-    <p>REPAIRABLE-MACHINES.BE 2027 &emsp; <a href="about.html" style="color:inherit; text-decoration:none;">ABOUT</a></p>
+    <p>REPAIRABLE-MACHINES.BE 2027 &emsp; <a href="about.html" style="color:inherit; text-decoration:underline;">ABOUT</a></p>
   </footer>
 <script>
-  // Put your image links or filenames here, in order
-  const images = [
-    document.getElementById('photo').src,
-    'images/motor.jpg',
-    'images/structures.jpg'
-  ];
-  let current = 0;
-  images.forEach(src => { new Image().src = src; });   // preload
-  document.querySelector('button').addEventListener('click', () => {
-    current = (current + 1) % images.length;   // after the 3rd, back to the 1st
-    const photo = document.getElementById('photo');
-    // Fade to white, swap the image, fade in: 0.75 s in total
-    const next = images[current];
-    photo.getAnimations().forEach(a => a.cancel());
-    const out = photo.animate([{ opacity:1 }, { opacity:0 }], { duration:375, fill:'forwards' });
-    out.onfinish = () => {
-      const fadeIn = () => {
-        out.cancel();
-        photo.animate([{ opacity:0 }, { opacity:1 }], { duration:375 });
-      };
-      photo.onload = photo.onerror = fadeIn;
-      photo.src = next;
-    };
-    // The button opens the page with the same name as the image
-    document.getElementById('desc').href = images[current].split('/').pop().replace('.jpg', '.html');
-    photo.alt = 'Image ' + (current + 1) + ' of ' + images.length + '. Show next image';
-  });
   // Line the text up with the left edge of the visible picture
   function alignText() {
     const img = document.getElementById('photo');
@@ -66,23 +37,18 @@
     const ratio = img.naturalWidth / img.naturalHeight;
     const fullWidth = img.clientHeight * ratio;     // width when nothing is cropped
     const CROP = 0.15;                              // maximum crop at top and at bottom
-    const cropping = box > fullWidth;
+    const shown = Math.min(box, 1800, fullWidth / (1 - 2 * CROP));   // never wider than 1800 px
+    const cropping = shown > fullWidth;
     img.style.objectFit = cropping ? 'cover' : 'contain';
-    img.style.width = (cropping ? Math.min(box, fullWidth / (1 - 2 * CROP)) : box) + 'px';
-    const shown = cropping ? img.clientWidth : box;
+    img.style.width = shown + 'px';
     document.querySelector('footer').style.paddingLeft = (box - shown) / 2 + 'px';
     const shownHeight = Math.min(img.clientHeight, shown / ratio);
-    // Logo at one third of its earlier size
-    const logo = document.getElementById('logo');
-    if (logo.naturalWidth) logo.style.width = Math.min(logo.naturalWidth, 120, shown * 0.25) / 3 + 'px';
-    if (logo.offsetHeight) document.getElementById('insta').style.height = logo.offsetHeight + 'px';
     // Button: left edge of the picture, 100 px from its top
     const desc = document.getElementById('desc');
     desc.style.left = (box - shown) / 2 + 'px';
     desc.style.top = img.getBoundingClientRect().top + (img.clientHeight - shownHeight) / 2 + 100 + 'px';
   }
   document.getElementById('photo').addEventListener('load', alignText);
-  document.getElementById('logo').addEventListener('load', alignText);
   window.addEventListener('resize', alignText);
   alignText();
 
@@ -93,12 +59,6 @@
   }).observe(document.querySelector('footer'));
   new ResizeObserver(alignText).observe(document.getElementById('photo'));
 
-  // Coming back from a description page: show that image again
-  const start = images.findIndex(src => src.endsWith('/' + location.hash.slice(1) + '.jpg'));
-  if (start > 0) {
-    current = start - 1;
-    document.querySelector('button').click();
-  }
 </script>
 </body>
 </html>
