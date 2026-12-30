@@ -30,40 +30,54 @@
 <p>It uses a 30mm heated wedge to melt the layers together under a set pressure. The wedge can be rotated.</p>
 <p>A curved seam is processed as constructed from 30mm-long straight sections.</p>
 <h2 id="video">VIDEO</h2>
-<!-- Video goes here -->
+<iframe src="https://www.youtube-nocookie.com/embed/j1rHb6O-LuU" title="Video of the foil welder" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/j1rHb6O-LuU">Watch the video on YouTube</a></p>
 <h2 id="controller">CONTROLLER</h2>
 <p>Controller is a Duet-board, powered by 18V batteries.<br />
 The main controller connects to a pc over wifi.</p>
 <p>The toolhead features 2 Duet toolboards, with a CAN-bus to the main board.</p>
 <h2 id="toolhead">TOOLHEAD</h2>
 <p><img src="images/foilwelding/image2.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 1: toolhead components</em></p>
 <p>The toolhead consists of a heated aluminium block, using a regular heater and thermistor as used in a 3D-printer.</p>
 <p>The z-axis is homed against the work surface using a load cell. A separate ESP32 is used to control the desired pressure as seen by the load cell.</p>
 <p>The A-axis is homed using a hall-sensor and a magnet on the cold side of the heated block.</p>
-<h2 id="gantry">GANTRY</h2>
 <p><img src="images/foilwelding/image3.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 2: Close-up of welding head</em></p>
+<h2 id="gantry">GANTRY</h2>
+<p><img src="images/foilwelding/image4.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 3: back of X-gantry</em></p>
 <p>The motion system is built as a number of carriages, running on V-wheels on aluminium extrusions.</p>
-<p>The stepper motors are built on the carriages, with t timing belt fixed to the ends of the extrusions.</p>
+<p>The stepper motors are built on the carriages, with a timing belt fixed to the ends of the extrusions.</p>
 <p>As such, the machine can be packed up as a compact set of carriages, with the belt, toolhead and controller.</p>
 <p>Extrusions of the desired length, up to 4m (6m?) can be ordered on-site, where the machine is built up.</p>
-<p><img src="images/foilwelding/image4.jpg" alt="" loading="lazy"></p>
 <p><img src="images/foilwelding/image5.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 4: back of X-gantry</em></p>
+<p><img src="images/foilwelding/image6.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 5: Y-gantry with battery and controller</em></p>
 <h2 id="g-code-generation">G-CODE GENERATION</h2>
 <p>G-code is created in Rhino/grasshopper.</p>
+<p><img src="images/foilwelding/image7.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 6:Grasshopper script</em></p>
 <p>A Grasshopper script takes the 2d-geometry and processes it into 30mm straight sections.</p>
 <p>These get then converted to center point coordinates for each line and a corresponding angle for the toolhead.</p>
-<p>G-code gets exported from Grasshopper, and is sent throught the Duet web interface.</p>
+<p>G-code gets exported from Grasshopper, and is sent through the Duet web interface.</p>
 <h2 id="test-part">TEST PART</h2>
-<p><img src="images/foilwelding/image6.jpg" alt="" loading="lazy"></p>
+<p><img src="images/foilwelding/image8.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 7: Voronoi bubble foil test part</em></p>
 <p>A Voronoi ‘bubble foil’of 500x300mm was used as a test part.</p>
 <p>This part gets created in about 50 minutes.</p>
+<p><img src="images/foilwelding/image9.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 8: Voronoi bubble foil test part</em></p>
+<p><img src="images/foilwelding/image10.jpg" alt="" loading="lazy"></p>
+<p><em>Fig 9: Voronoi bubble foil test part</em></p>
 <h2 id="limitations">LIMITATIONS</h2>
 <p>-The current test machine is built with 800 mm extrusions, resulting in a 550x550mm work surface</p>
 <p>-The 20*80 mm extrusions are cheap to ship up to 2m length.<br />
 They are available up to 6m length</p>
 <p>-The length of the X-axis is limited by<br />
 1-a twisting moment on the beam as the tool presses down. For a 4-meter-long beam with the tool in the middle, this gives a rotation of about 0,5 degrees.</p>
-<p>2-bending of the beam, mostly under its own weight. A 4m-long beam would bend about 3mm in its center. It is though this should not disrupt the functionality of the machine, as the tool touches off against the workpiece at every move. This needs to be tested</p>
+<p>2-bending of the beam, mostly under its own weight. A 4m-long beam would bend about 3mm in its center. Thisshould not disrupt the functionality of the machine, as the tool touches off against the workpiece at every move. This needs to be tested</p>
 <p>-For lengths over 4m it may be advisable to upgrade to 30x120mm beams.</p>
 </main>
 </body>
